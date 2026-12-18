@@ -15,3 +15,9 @@
 @utility safe-pr {
 	padding-right: env(safe-area-inset-right, 0px);
 }
+
+@supports (min-height: 100dvh) {
+	.min-h-screen {
+		min-height: 100dvh;
+	}
+}

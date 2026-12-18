@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JEE 2027 Tracker</string>
+    <string name="title_activity_main">JEE 2027 Tracker</string>
+    <string name="package_name">com.jee2027.tracker</string>
+    <string name="custom_url_scheme">com.jee2027.tracker</string>
+</resources>

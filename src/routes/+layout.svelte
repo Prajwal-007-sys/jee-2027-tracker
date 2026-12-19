@@ -6,6 +6,7 @@
 	import { SUBJECT_ORDER, SUBJECTS } from '#lib/constants.js';
 	import { supabase } from '#lib/supabase.js';
 	import { appStore, clearStore, initializeStore } from '#lib/store.svelte.js';
+	import { testsStore } from '#lib/tests.svelte.js';
 	import './layout.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
@@ -49,6 +50,7 @@
 		const user = authState.user;
 		if (user) void initializeStore(user.id);
 	}
+
 </script>
 
 <svelte:head>
@@ -93,23 +95,26 @@
 					{#each SUBJECT_ORDER as subject}
 						<a class:font-bold={isActive(`/s/${subject}`)} class="rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href={`/s/${subject}`}>{SUBJECTS[subject].shortLabel}</a>
 					{/each}
-					<a class:font-bold={isActive('/settings')} class="rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="/settings">Settings</a>
+					<a class:font-bold={isActive('/tests')} class="rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="/tests">Tests</a>
 				</nav>
-				<button class="hidden rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 md:block" onclick={signOut}>Sign out</button>
+				<div class="flex items-center gap-2">
+					<a href="/settings" aria-label="Settings" class="grid size-11 place-items-center rounded-lg border border-slate-300 text-xl hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800">⚙</a>
+					<button class="hidden min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800 md:block" onclick={signOut}>Sign out</button>
+				</div>
 			</div>
 		</header>
 		<main class="mx-auto max-w-6xl px-4 pb-24 pt-6 md:pb-10 md:pt-8">
 			{@render children()}
 		</main>
 		<nav aria-label="Main navigation" class="safe-pb fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-slate-200 bg-white/95 px-1 pt-2 shadow-lg dark:border-slate-800 dark:bg-slate-900/95 md:hidden">
-			<a class:font-bold={isActive('/')} class="flex flex-col items-center gap-1 py-2 text-[11px]" href="/">Dashboard</a>
+			<a class:font-bold={isActive('/')} class="flex min-h-11 flex-col items-center justify-center gap-1 py-1 text-[11px]" href="/">Dashboard</a>
 			{#each SUBJECT_ORDER as subject}
-				<a class:font-bold={isActive(`/s/${subject}`)} class="flex flex-col items-center gap-1 py-2 text-[11px]" href={`/s/${subject}`}>{SUBJECTS[subject].shortLabel}</a>
+				<a class:font-bold={isActive(`/s/${subject}`)} class="flex min-h-11 flex-col items-center justify-center gap-1 py-1 text-[11px]" href={`/s/${subject}`}>{SUBJECTS[subject].shortLabel}</a>
 			{/each}
-			<a class:font-bold={isActive('/settings')} class="flex flex-col items-center gap-1 py-2 text-[11px]" href="/settings">Settings</a>
+			<a class:font-bold={isActive('/tests')} class="flex min-h-11 flex-col items-center justify-center gap-1 py-1 text-[11px]" href="/tests">Tests</a>
 		</nav>
-		{#if appStore.toast}
-			<div role="status" class="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl md:bottom-6">{appStore.toast}</div>
+		{#if appStore.toast || testsStore.toast}
+			<div role="status" class="fixed bottom-20 left-1/2 z-[60] -translate-x-1/2 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white shadow-xl md:bottom-6">{testsStore.toast || appStore.toast}</div>
 		{/if}
 	</div>
 {:else}

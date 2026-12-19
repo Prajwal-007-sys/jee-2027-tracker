@@ -29,4 +29,4 @@ HARD RULES
    auth = email+password only (no OAuth/magic-link redirects yet).
 8. Svelte 5 runes ($state/$derived/$effect/$props), shared state in `.svelte.ts` modules. No legacy stores unless needed.
 9. Keep it simple: no extra UI libraries. Run `npm run check` and `npm run build` after each task; fix all errors before finishing.
-10. JSON is seed data only; DB is the source of truth. Keys are immutable.
+10. JSON is seed data only; DB is the source of truth for syllabus and test planning/analytics tables. Keys are immutable.

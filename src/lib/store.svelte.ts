@@ -12,6 +12,8 @@ import type {
 } from '#lib/db.types.js';
 import { runSeed, type SeedProgress } from '#lib/seed.js';
 import { supabase } from '#lib/supabase.js';
+import { clearTestsStore, loadTests, testsStore } from '#lib/tests.svelte.js';
+import { clearModals } from '#lib/ui/modals.svelte.js';
 
 const initialSeedProgress: SeedProgress = { phase: 'chapters', completed: 0, total: 63 };
 
@@ -56,6 +58,8 @@ function cancelPending() {
 export function clearStore() {
 	generation += 1;
 	cancelPending();
+	clearTestsStore();
+	clearModals();
 	if (toastTimer) clearTimeout(toastTimer);
 	appStore.userId = '';
 	appStore.profile = null;
@@ -145,6 +149,9 @@ export async function initializeStore(userId: string, initialDisplayName?: strin
 		}
 		await loadRows();
 		if (currentGeneration !== generation) return;
+		await loadTests(userId);
+		if (currentGeneration !== generation) return;
+		if (testsStore.error) throw new Error(testsStore.error);
 		appStore.ready = true;
 	} catch (error) {
 		if (currentGeneration === generation) appStore.error = messageOf(error);
